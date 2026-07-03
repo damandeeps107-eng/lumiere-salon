@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Lumière Salon | Luxury Hair & Beauty Sanctuary</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#fbf9f9",
+              "primary": "#735c00",
+              "on-primary": "#ffffff",
+              "secondary": "#5f5e5e",
+              "tertiary": "#5e5e5c",
+              "surface": "#fbf9f9",
+              "surface-container-low": "#f5f3f3",
+              "surface-container": "#efeded",
+              "surface-container-high": "#e9e8e7",
+              "outline-variant": "#d0c5af",
+              "on-surface": "#1b1c1c",
+              "primary-container": "#d4af37",
+              "on-primary-fixed": "#241a00"
+            },
+            fontFamily: {
+              display: ["Playfair Display", "serif"],
+              body: ["Manrope", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .premium-shadow {
+            box-shadow: 0 30px 60px -15px rgba(115, 92, 0, 0.05), 0 10px 20px -10px rgba(0, 0, 0, 0.04);
+        }
+        .glass-nav {
+            background: rgba(251, 249, 249, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .bento-card {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen selection:bg-primary-container selection:text-on-primary-fixed">
+
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 glass-nav border-b border-outline-variant/30 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <a href="index.html" class="flex items-center gap-3 group">
+            <span class="material-symbols-outlined text-primary text-3xl group-hover:rotate-45 transition-transform duration-500">spa</span>
+            <span class="font-display text-2xl tracking-wide text-primary">Lumière Salon</span>
+        </a>
+        <nav class="hidden md:flex gap-10 items-center">
+            <a class="text-primary font-semibold text-sm tracking-widest uppercase hover:opacity-80 transition-opacity" href="index.html">Home</a>
+            <a class="text-secondary text-sm tracking-widest uppercase hover:text-primary transition-colors" href="index.html#services">Services</a>
+            <a class="text-secondary text-sm tracking-widest uppercase hover:text-primary transition-colors" href="team.html">Our Team</a>
+            <a class="text-secondary text-sm tracking-widest uppercase hover:text-primary transition-colors" href="index.html#location">Location</a>
+            <a class="bg-primary text-on-primary px-8 py-3 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-primary-container hover:text-on-primary-fixed transition-all duration-300 active:scale-95 premium-shadow" href="booking.html">Book Now</a>
+        </nav>
+        <button class="md:hidden flex items-center p-2 text-primary" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+    </div>
+    
+    <!-- Mobile dropdown menu -->
+    <div class="hidden md:hidden bg-background border-b border-outline-variant/50 w-full flex flex-col items-center py-6 gap-4" id="mobile-menu">
+        <a class="text-primary font-semibold tracking-widest uppercase text-sm" href="index.html">Home</a>
+        <a class="text-secondary tracking-widest uppercase text-sm hover:text-primary" href="index.html#services" onclick="toggleMobileMenu()">Services</a>
+        <a class="text-secondary tracking-widest uppercase text-sm hover:text-primary" href="team.html">Our Team</a>
+        <a class="text-secondary tracking-widest uppercase text-sm hover:text-primary" href="index.html#location" onclick="toggleMobileMenu()">Location</a>
+        <a class="bg-primary text-on-primary px-8 py-3 rounded-full text-xs tracking-widest uppercase w-3/4 text-center mt-2" href="booking.html">Book Now</a>
+    </div>
+</header>
+
+<main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center overflow-hidden py-16">
+        <div class="absolute inset-0 z-0">
+            <div class="w-full h-full bg-cover bg-center scale-100 transition-transform duration-[12000ms] hover:scale-105" style="background-image: url('./hero_bg.png')"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-transparent"></div>
+        </div>
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-8 text-white space-y-6">
+                <span class="inline-block text-primary-container font-semibold tracking-[0.3em] uppercase text-xs">/ BREATHE LUXURY, EXPERIENCE COMFORT /</span>
+                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl leading-none">
+                    Your Beauty, <br/><span class="italic font-light">Reimagined.</span>
+                </h1>
+                <p class="text-white/80 text-lg md:text-xl font-light max-w-xl leading-relaxed">
+                    Experience the pinnacle of bespoke hair styling, skin therapies, and nail art in a peaceful, modern sanctuary designed just for you.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="booking.html" class="bg-primary-container text-on-primary-fixed px-10 py-5 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-white hover:text-primary transition-all text-center">Book Appointment</a>
+                    <a href="#services" class="border border-white/50 text-white px-10 py-5 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-white/10 transition-all text-center">Explore Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Services Bento Grid -->
+    <section id="services" class="py-24 md:py-32 bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <span class="text-primary font-semibold text-xs uppercase tracking-[0.25em] mb-3 block">Curated Artistry</span>
+                    <h2 class="font-display text-4xl md:text-5xl text-on-surface">Signature Rituals</h2>
+                </div>
+                <p class="text-secondary max-w-md text-sm md:text-base leading-relaxed">
+                    Each service is tailored specifically to your hair texture and skin profile, employing premium organic materials.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Hair Artistry (Wide bento) -->
+                <div class="bento-card md:col-span-8 relative rounded-2xl overflow-hidden border border-outline-variant/30 h-96 group">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[6000ms] group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuANySeODxn67nOehB1PfLdvs3xcDkc6Rkic8XgMByh-ZCil5VNd_6kAkz89IUHqFriMyfk-o7kvHxP38NjG1KmdIB7zB_o8A4672sYXg0wtOuCFNJLrPR6EED3LJNwzB3vKP0tkjHc1QRkJ4wLaBeNjS5uKDnmoRQTentgiDxARK94Q8JNVcNEwg3Pyjse0m4ckr32CRV9054h4KzMKNrOBx4Tr9pOBxV7vMWk-qtCsAeXJcXUh-YTKVri-IStDSvNJx60KpJ_cs5Yg')"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white space-y-2">
+                        <span class="material-symbols-outlined text-primary-container text-3xl">content_cut</span>
+                        <h3 class="font-display text-2xl md:text-3xl">Hair Artistry</h3>
+                        <p class="text-white/80 max-w-md text-sm">Sculptural precision cuts, custom hand-painted balayages, and revitalizing molecular treatments.</p>
+                    </div>
+                </div>
+
+                <!-- Skin Rituals (Tall bento) -->
+                <div class="bento-card md:col-span-4 relative rounded-2xl overflow-hidden border border-outline-variant/30 h-96 group">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[6000ms] group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBOXzKSR0fKNtBip0DJOegzlp2hK1VmDxp4dM6Trxs_YjZXxWqgh7POY34ZKvJuIS9VsRykKavDL2doRyla9iaKol6RbSLrEBipOSufsLDuNNYmYAqLGMrPJH0eXTthlZT4SvTLKENQXIpqtt5e6Vm3lDWDkwn46YsokTIa31gnuSNnTYJSA8ZKRWkGTKteHMAtn8M1f2iVzHgi_b9De2f1EpGBIQc4kxNx_dCaZ9EW5UFgUs8rcxAo-UihRIAyWgb9dDzfHQKLrnQ_')"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white space-y-2">
+                        <span class="material-symbols-outlined text-primary-container text-3xl">face</span>
+                        <h3 class="font-display text-2xl">Skin Rituals</h3>
+                        <p class="text-white/80 text-sm">Bespoke clinical-grade facials and massage therapies for structural skin health.</p>
+                    </div>
+                </div>
+
+                <!-- Nail Atelier (Full width wide bento) -->
+                <div class="bento-card md:col-span-12 relative rounded-2xl overflow-hidden border border-outline-variant/30 h-80 group">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[6000ms] group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDW6vzHSPG6_KNDNVH_KnfMKAAuynlVPz9FjECp8EbpXpLNqlRSTiLpcBuQtTnFYbvL88xhNFmOTWT6kgtzpSPSmL8bN69_e8v-mdrOMv7CqrBSDvH0gsgVhTzYJ04qnoD_Zmk-N2lEXoCFxkOyyKX-kSbzh_3-N7glDNF1VdD2De4mKJJxJKsHqdH_WZSYqwojoQ7ribqbfC4BJn84hQoBh_HHhMy5g9niToChstOv6meKrXNvfqYyexD83bgEjkHTsnUlJXill7Nu')"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent"></div>
+                    <div class="absolute inset-y-0 left-0 flex flex-col justify-center p-8 text-white space-y-3 max-w-xl">
+                        <span class="material-symbols-outlined text-primary-container text-3xl">spa</span>
+                        <h3 class="font-display text-2xl md:text-3xl">Nail Atelier</h3>
+                        <p class="text-white/80 text-sm">Meticulous artistic manicures, clean Russian overlays, and therapeutic foot rituals in a serene environment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expanded Services Menu Section -->
+    <section class="py-20 md:py-32 bg-surface-container-low border-t border-outline-variant/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-xl mx-auto mb-20 space-y-4">
+                <span class="text-primary font-semibold text-xs uppercase tracking-[0.25em] block">Atelier Pricing</span>
+                <h2 class="font-display text-4xl md:text-5xl text-on-surface">Service Menu</h2>
+                <p class="text-secondary text-sm">A comprehensive collection of our bespoke treatments, using only selected organic formulations.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Hair & Styling -->
+                <div class="space-y-8">
+                    <h3 class="font-display text-2xl text-primary border-b border-outline-variant/50 pb-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined">content_cut</span> Hair & Styling
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Signature Cut & Blowdry</h4>
+                                <p class="text-xs text-secondary mt-1">Includes diagnostic consultation, scalp massage, wash and blowdry.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$95+</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Dimensional Balayage / Ombre</h4>
+                                <p class="text-xs text-secondary mt-1">Multi-tonal hand-painted highlights customized to your skin undertone.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$180+</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Keratin Restructuring Therapy</h4>
+                                <p class="text-xs text-secondary mt-1">Deep smoothing infusion to rebuild hair cuticle strength and shine.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$250+</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Editorial / Bridal Updo</h4>
+                                <p class="text-xs text-secondary mt-1">Sculpted styling for weddings, Galas, and photo shoots.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$120+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skin & Advanced Aesthetics -->
+                <div class="space-y-8">
+                    <h3 class="font-display text-2xl text-primary border-b border-outline-variant/50 pb-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined">face</span> Skin & Face Care
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Lumière Hydra-Facial</h4>
+                                <p class="text-xs text-secondary mt-1">Multi-step vacuum exfoliation, botanical serum infusion, and oxygen therapy.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$150+</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Microcurrent Face Sculpting</h4>
+                                <p class="text-xs text-secondary mt-1">Non-invasive low-level current stimulation to contour and firm jawlines.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$165+</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Dermaplaning Exfoliation</h4>
+                                <p class="text-xs text-secondary mt-1">Shaving of dead skin cells and peach fuzz for flawless makeup application.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$110+</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">LED Red Light Rejuvenation</h4>
+                                <p class="text-xs text-secondary mt-1">Therapeutic red and blue light exposure to boost collagen and soothe skin.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$80+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nails & Spa Rituals -->
+                <div class="space-y-8">
+                    <h3 class="font-display text-2xl text-primary border-b border-outline-variant/50 pb-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined">spa</span> Nail & Spa Rituals
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Gel overlay Russian Manicure</h4>
+                                <p class="text-xs text-secondary mt-1">Meticulous cuticle detailing with organic builder gel overlay for 4+ weeks durability.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$85+</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Mineral Salt Pedicure Spa</h4>
+                                <p class="text-xs text-secondary mt-1">Warm milk bath, sea salt scrub, stone massage, and nourishing mask wrap.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$75+</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Aromatherapy Scalp head Spa</h4>
+                                <p class="text-xs text-secondary mt-1">Circulatory head massage using customized pure essential oils and steam mist.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$115+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom/Packages -->
+                <div class="space-y-8">
+                    <h3 class="font-display text-2xl text-primary border-b border-outline-variant/50 pb-3 flex items-center gap-3">
+                        <span class="material-symbols-outlined">auto_awesome</span> Indulgence Packages
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Atelier Total Glow Package</h4>
+                                <p class="text-xs text-secondary mt-1">Signature haircut, Hydra-Facial, and Russian manicure combo.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$310+</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-base text-on-surface">Detox & Purify Ritual</h4>
+                                <p class="text-xs text-secondary mt-1">Scalp spa detox session combined with LED skin therapy.</p>
+                            </div>
+                            <span class="font-display text-lg font-semibold text-primary">$180+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stylist Teaser Grid -->
+    <section class="py-24 md:py-32 bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <span class="text-primary font-semibold text-xs uppercase tracking-[0.25em] mb-3 block">Expert Hands</span>
+                    <h2 class="font-display text-4xl md:text-5xl text-on-surface">Master Artists</h2>
+                </div>
+                <a href="team.html" class="group flex items-center gap-2 text-primary font-semibold text-sm tracking-widest uppercase border-b border-primary/30 pb-1 hover:border-primary transition-all">
+                    Meet the Team <span class="material-symbols-outlined text-[16px] group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Artist 1 -->
+                <div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/20 hover:shadow-lg transition-all duration-300">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB42cIbg13sNYmRNpTqYj1fLCCi7J-cFGaKdvLUfbuQrvpzcwyz-xWesJOnt60mtGoNo3rwY-VDYwliC_9z0SZ6cVTQtc2cCO-3fTvm50YRrgWEYb1PYTqTP4BHhHU_Rgra60NGnLKvh3KLsKlczCnvJNe7CdBXi9EP0Oj2oesezfQMyH_wd2r1EKnbUWPwmSvbsmY-SEwj-hS3E1kPW3DbRKqk2sfqsJYtkvU2SGXR89WlOkK8tzSI3eTTBBW4igEDwuMl00PvknUW" alt="Elena" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="font-display text-xl text-on-surface">Elena Vance</h4>
+                        <p class="text-xs text-primary tracking-widest uppercase mt-1">Senior Hair Stylist</p>
+                    </div>
+                </div>
+
+                <!-- Artist 2 -->
+                <div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/20 hover:shadow-lg transition-all duration-300">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbqXV2pZSA4KbVmcDfmjSZ6Bi-5u-1ySxMOYVCvXSqogM_tSOzQ5q06vNiq2eoX9L2bAgWD6CZzs7psUIYKgg5qXtWDckElXLekfTfMqFtvetE56AVGJnyJCFkmES0MIrXckZhOQiMWPR3-m94cgbVMMLLjC211xo7O1Z7oYny5xD7MV5WfwNQeWHKCPHTU4rLkIdwsQAvbHPQ8BI5eS0nQyai0_XmzRRXb13O5w5JJWGUCgs-zhFbr59amEOTV31yEigeL_WhZShZ" alt="Marcus" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="font-display text-xl text-on-surface">Marcus Thorne</h4>
+                        <p class="text-xs text-primary tracking-widest uppercase mt-1">Master Colorist</p>
+                    </div>
+                </div>
+
+                <!-- Artist 3 -->
+                <div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/20 hover:shadow-lg transition-all duration-300">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP4ABIvVEeSbod93EApsFZEYqe_8zKC_PyEgjg_okRY6X8tQOakL9FHSaPCQJ33v_w5WiboYnPwVXybrfKqEoF1X_trwJH5R4Ex6MzAmoTT8Y2zVkZFimhHNnOh1WQ1H3x7sBk0RGFYYeYsnQ64BiTS-_oPQwbh-UlnZwU_XJpoIyvMgjKeOUMjaXJ2ysfYrhwfMJCMeR7pzsLszrGPymMGG27x3XsetX2Vtqn19MTPFMFkmH9klrUdpLpxCjVQRnWYdwemheayk53" alt="Sophia" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="font-display text-xl text-on-surface">Sophia Loren</h4>
+                        <p class="text-xs text-primary tracking-widest uppercase mt-1">Creative Director</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews / Testimonials Grid -->
+    <section class="py-24 md:py-32 bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-xl mx-auto mb-16 space-y-4">
+                <span class="text-primary font-semibold text-xs uppercase tracking-[0.25em] block">Guest Stories</span>
+                <h2 class="font-display text-4xl md:text-5xl text-on-surface">Atelier Reviews</h2>
+                <p class="text-secondary text-sm">Read the genuine experiences shared by our community of wellness and beauty lovers.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/30 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex text-primary gap-1">
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="font-display italic text-lg text-on-surface">
+                            "The most transformative experience I've had. Lumière isn't just a salon, it's a sanctuary for the soul."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary">ER</div>
+                        <div>
+                            <h5 class="text-sm font-semibold text-on-surface">Elena Richardson</h5>
+                            <p class="text-xs text-secondary">Verified Guest</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/30 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex text-primary gap-1">
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="font-display italic text-lg text-on-surface">
+                            "Meticulous attention to detail and a truly relaxing environment. My hair color has never looked more vibrant."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary">JV</div>
+                        <div>
+                            <h5 class="text-sm font-semibold text-on-surface">Julian Vance</h5>
+                            <p class="text-xs text-secondary">Verified Guest</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/30 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex text-primary gap-1">
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined fill-1" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="font-display italic text-lg text-on-surface">
+                            "Finally found a skin treatment that actually works. The estheticians here are true masters of their craft."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary">ST</div>
+                        <div>
+                            <h5 class="text-sm font-semibold text-on-surface">Sophia Thorne</h5>
+                            <p class="text-xs text-secondary">Verified Guest</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact Grid -->
+    <section id="location" class="py-24 md:py-32 bg-surface-container-low border-t border-outline-variant/30">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-10">
+                <div>
+                    <span class="text-primary font-semibold text-xs uppercase tracking-[0.25em] mb-3 block">Visit Our Sanctuary</span>
+                    <h2 class="font-display text-4xl md:text-5xl text-on-surface">Locate Lumière</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4">
+                    <div class="flex gap-4 items-start">
+                        <span class="material-symbols-outlined text-primary text-2xl mt-1">location_on</span>
+                        <div>
+                            <h5 class="text-sm font-semibold tracking-wider uppercase text-on-surface">Address</h5>
+                            <p class="text-sm text-secondary mt-1">120 Maison Blvd, Suite 400<br/>New York, NY 10012</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="material-symbols-outlined text-primary text-2xl mt-1">call</span>
+                        <div>
+                            <h5 class="text-sm font-semibold tracking-wider uppercase text-on-surface">Reservations</h5>
+                            <p class="text-sm text-secondary mt-1">+1 (212) 555-0198<br/>hello@lumieresalon.com</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="material-symbols-outlined text-primary text-2xl mt-1">schedule</span>
+                        <div>
+                            <h5 class="text-sm font-semibold tracking-wider uppercase text-on-surface">Hours</h5>
+                            <p class="text-sm text-secondary mt-1">Mon–Fri: 9am – 8pm<br/>Sat–Sun: 10am – 6pm</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="material-symbols-outlined text-primary text-2xl mt-1">directions_car</span>
+                        <div>
+                            <h5 class="text-sm font-semibold tracking-wider uppercase text-on-surface">Valet Parking</h5>
+                            <p class="text-sm text-secondary mt-1">Complimentary guest parking available onsite.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Styled Map block -->
+            <div class="relative h-[450px] rounded-3xl overflow-hidden border border-outline-variant/30 premium-shadow group">
+                <img class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVs9SbWhJz8ITMt0qQ4s158mf--dQdY86AQsVx3LiB_bATkprs-HFLo9eu3zS46BEVVVLXM8dyeafCTZcIvaS1wkCR3G36cHkWnzAFnDYrs6_O2QFIIZ0Fxot1A8YkDEQVKxdrp7SBFRU2tvPHsC_j1c6rr9UDhczJ7PGSxg431KX8cezAfvHZToF4TXNhwIn0XSijBZozsKzCDBv4Q71n5EGfIt71khQKU9wCRXbJRWwYi7fAX9NvD9XbKEK0B_KDg7ui3pmH-Pm2" alt="New York Salon Location Map"/>
+                <div class="absolute inset-0 bg-black/10"></div>
+                <div class="absolute bottom-8 left-8 right-8 bg-white/95 backdrop-blur-md p-6 rounded-2xl border border-outline-variant/30 flex justify-between items-center shadow-lg">
+                    <div>
+                        <h4 class="font-display text-lg text-on-surface">Lumière Manhattan</h4>
+                        <p class="text-xs text-secondary">Premium Parisian District Branch</p>
+                    </div>
+                    <a href="https://maps.google.com" target="_blank" class="bg-primary text-on-primary px-6 py-3 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-primary-container hover:text-on-primary-fixed transition-all duration-300">Open Map</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary text-white py-16">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12 mb-12">
+        <div class="md:col-span-2 space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary-container text-3xl">spa</span>
+                <span class="font-display text-2xl tracking-wide text-primary-container">Lumière Salon</span>
+            </div>
+            <p class="text-white/60 text-sm max-w-sm">
+                Quiet luxury, pristine craftsmanship. Join our list of patrons who value beautiful hair, radiant skin, and state-of-the-art wellness methods.
+            </p>
+        </div>
+        <div>
+            <h4 class="font-semibold text-xs tracking-widest uppercase text-primary-container mb-4">Navigations</h4>
+            <ul class="space-y-2 text-sm text-white/60">
+                <li><a class="hover:text-white transition-colors" href="index.html">Home</a></li>
+                <li><a class="hover:text-white transition-colors" href="index.html#services">Services</a></li>
+                <li><a class="hover:text-white transition-colors" href="team.html">Our Team</a></li>
+                <li><a class="hover:text-white transition-colors" href="booking.html">Book Now</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-semibold text-xs tracking-widest uppercase text-primary-container mb-4">Legal</h4>
+            <ul class="space-y-2 text-sm text-white/60">
+                <li><a class="hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+                <li><a class="hover:text-white transition-colors" href="#">Terms of Use</a></li>
+                <li><a class="hover:text-white transition-colors" href="#">Accessibility</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/40 gap-4">
+        <p>© 2026 Lumière Salon Artistry. All Rights Reserved.</p>
+        <p>Aura & Heir Design Collection.</p>
+    </div>
+</footer>
+
+<script>
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    }
+</script>
+</body>
+</html>

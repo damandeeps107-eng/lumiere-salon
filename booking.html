@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Book an Appointment | Lumière Salon</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#fbf9f9",
+              "primary": "#735c00",
+              "on-primary": "#ffffff",
+              "secondary": "#5f5e5e",
+              "tertiary": "#5e5e5c",
+              "surface": "#fbf9f9",
+              "surface-container-low": "#f5f3f3",
+              "surface-container": "#efeded",
+              "surface-container-high": "#e9e8e7",
+              "outline-variant": "#d0c5af",
+              "on-surface": "#1b1c1c",
+              "primary-container": "#d4af37",
+              "on-primary-fixed": "#241a00"
+            },
+            fontFamily: {
+              display: ["Playfair Display", "serif"],
+              body: ["Manrope", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .premium-shadow {
+            box-shadow: 0 30px 60px -15px rgba(115, 92, 0, 0.05), 0 10px 20px -10px rgba(0, 0, 0, 0.04);
+        }
+        .glass-nav {
+            background: rgba(251, 249, 249, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .step-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen selection:bg-primary-container selection:text-on-primary-fixed flex flex-col justify-between">
+
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 glass-nav border-b border-outline-variant/30 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <a href="index.html" class="flex items-center gap-3 group">
+            <span class="material-symbols-outlined text-primary text-3xl group-hover:rotate-45 transition-transform duration-500">spa</span>
+            <span class="font-display text-2xl tracking-wide text-primary">Lumière Salon</span>
+        </a>
+        <nav class="hidden md:flex gap-10 items-center">
+            <a class="text-secondary text-sm tracking-widest uppercase hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="text-secondary text-sm tracking-widest uppercase hover:text-primary transition-colors" href="index.html#services">Services</a>
+            <a class="text-secondary text-sm tracking-widest uppercase hover:text-primary transition-colors" href="team.html">Our Team</a>
+            <a class="text-secondary text-sm tracking-widest uppercase hover:text-primary transition-colors" href="index.html#location">Location</a>
+            <a class="bg-primary text-on-primary px-8 py-3 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-primary-container hover:text-on-primary-fixed transition-all duration-300 active:scale-95 premium-shadow" href="booking.html">Book Now</a>
+        </nav>
+        <button class="md:hidden flex items-center p-2 text-primary" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+    </div>
+    
+    <!-- Mobile dropdown menu -->
+    <div class="hidden md:hidden bg-background border-b border-outline-variant/50 w-full flex flex-col items-center py-6 gap-4" id="mobile-menu">
+        <a class="text-secondary tracking-widest uppercase text-sm hover:text-primary" href="index.html">Home</a>
+        <a class="text-secondary tracking-widest uppercase text-sm hover:text-primary" href="index.html#services" onclick="toggleMobileMenu()">Services</a>
+        <a class="text-secondary tracking-widest uppercase text-sm hover:text-primary" href="team.html">Our Team</a>
+        <a class="text-secondary tracking-widest uppercase text-sm hover:text-primary" href="index.html#location" onclick="toggleMobileMenu()">Location</a>
+        <a class="bg-primary text-on-primary px-8 py-3 rounded-full text-xs tracking-widest uppercase w-3/4 text-center mt-2" href="booking.html">Book Now</a>
+    </div>
+</header>
+
+<main class="pt-32 pb-24 max-w-7xl mx-auto px-6 w-full flex-grow">
+    <!-- Wizard Progress Line -->
+    <div class="max-w-xl mx-auto mb-16 relative flex justify-between items-center">
+        <div class="absolute top-1/2 left-0 w-full h-[2px] bg-surface-container-high -translate-y-1/2 -z-10" id="progress-line"></div>
+        <div class="absolute top-1/2 left-0 w-0 h-[2px] bg-primary -translate-y-1/2 -z-10 transition-all duration-500" id="progress-bar"></div>
+        
+        <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold border-4 border-background transition-colors duration-300" id="indicator-1">1</div>
+        <div class="w-10 h-10 rounded-full bg-surface-container-high text-secondary flex items-center justify-center font-bold border-4 border-background transition-colors duration-300" id="indicator-2">2</div>
+        <div class="w-10 h-10 rounded-full bg-surface-container-high text-secondary flex items-center justify-center font-bold border-4 border-background transition-colors duration-300" id="indicator-3">3</div>
+    </div>
+
+    <!-- Main side-by-side grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left panel: Form panels -->
+        <div class="lg:col-span-8 bg-surface-container-low p-8 md:p-10 rounded-3xl border border-outline-variant/30">
+            <!-- Step 1: Services Selection -->
+            <div class="step-transition space-y-6" id="step-1">
+                <div>
+                    <h2 class="font-display text-3xl text-on-surface mb-2">Select service</h2>
+                    <p class="text-sm text-secondary">Choose the signature treatment you wish to schedule.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-6 border border-outline-variant/50 rounded-xl cursor-pointer hover:border-primary transition-colors flex justify-between items-center bg-surface group" onclick="selectService('Signature Haircut', 95, '60 min', this)">
+                        <div>
+                            <h4 class="font-semibold text-base text-on-surface">Signature Haircut</h4>
+                            <p class="text-xs text-secondary mt-1">Personal consultation, nourishing organic wash, and dynamic styling blowdry.</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-display text-lg font-semibold text-primary">$95</span>
+                            <span class="text-[10px] uppercase text-secondary tracking-wider block mt-1">60 min</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 border border-outline-variant/50 rounded-xl cursor-pointer hover:border-primary transition-colors flex justify-between items-center bg-surface group" onclick="selectService('Artisanal Color', 180, '150 min', this)">
+                        <div>
+                            <h4 class="font-semibold text-base text-on-surface">Artisanal Color</h4>
+                            <p class="text-xs text-secondary mt-1">dimensional balayage, custom highlights, or full tint formulations.</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-display text-lg font-semibold text-primary">$180</span>
+                            <span class="text-[10px] uppercase text-secondary tracking-wider block mt-1">150 min</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 border border-outline-variant/50 rounded-xl cursor-pointer hover:border-primary transition-colors flex justify-between items-center bg-surface group" onclick="selectService('Revitalizing Treatment', 65, '45 min', this)">
+                        <div>
+                            <h4 class="font-semibold text-base text-on-surface">Revitalizing Treatment</h4>
+                            <p class="text-xs text-secondary mt-1">Deep keratin replenishment, steam sauna hair wrap, and aromatherapy massage.</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-display text-lg font-semibold text-primary">$65</span>
+                            <span class="text-[10px] uppercase text-secondary tracking-wider block mt-1">45 min</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end pt-4">
+                    <button class="bg-primary text-on-primary px-8 py-3 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-primary-container hover:text-on-primary-fixed transition-all disabled:opacity-50" id="next-1" disabled onclick="goToStep(2)">Next Step</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Stylist Selection -->
+            <div class="step-transition hidden opacity-0 space-y-6" id="step-2">
+                <div>
+                    <h2 class="font-display text-3xl text-on-surface mb-2">Select specialist</h2>
+                    <p class="text-sm text-secondary">Choose which artisan will perform your signature treatment.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="border border-outline-variant/50 rounded-2xl overflow-hidden cursor-pointer hover:border-primary bg-surface p-4 text-center space-y-4" onclick="selectStylist('Elena Vance', 'Senior Stylist', this)">
+                        <div class="w-20 h-20 rounded-full overflow-hidden mx-auto">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB42cIbg13sNYmRNpTqYj1fLCCi7J-cFGaKdvLUfbuQrvpzcwyz-xWesJOnt60mtGoNo3rwY-VDYwliC_9z0SZ6cVTQtc2cCO-3fTvm50YRrgWEYb1PYTqTP4BHhHU_Rgra60NGnLKvh3KLsKlczCnvJNe7CdBXi9EP0Oj2oesezfQMyH_wd2r1EKnbUWPwmSvbsmY-SEwj-hS3E1kPW3DbRKqk2sfqsJYtkvU2SGXR89WlOkK8tzSI3eTTBBW4igEDwuMl00PvknUW" class="w-full h-full object-cover"/>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm">Elena Vance</h4>
+                            <p class="text-[10px] text-primary tracking-widest uppercase mt-1">Senior Stylist</p>
+                        </div>
+                    </div>
+
+                    <div class="border border-outline-variant/50 rounded-2xl overflow-hidden cursor-pointer hover:border-primary bg-surface p-4 text-center space-y-4" onclick="selectStylist('Marcus Thorne', 'Master Colorist', this)">
+                        <div class="w-20 h-20 rounded-full overflow-hidden mx-auto">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbqXV2pZSA4KbVmcDfmjSZ6Bi-5u-1ySxMOYVCvXSqogM_tSOzQ5q06vNiq2eoX9L2bAgWD6CZzs7psUIYKgg5qXtWDckElXLekfTfMqFtvetE56AVGJnyJCFkmES0MIrXckZhOQiMWPR3-m94cgbVMMLLjC211xo7O1Z7oYny5xD7MV5WfwNQeWHKCPHTU4rLkIdwsQAvbHPQ8BI5eS0nQyai0_XmzRRXb13O5w5JJWGUCgs-zhFbr59amEOTV31yEigeL_WhZShZ" class="w-full h-full object-cover"/>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm">Marcus Thorne</h4>
+                            <p class="text-[10px] text-primary tracking-widest uppercase mt-1">Master Colorist</p>
+                        </div>
+                    </div>
+
+                    <div class="border border-outline-variant/50 rounded-2xl overflow-hidden cursor-pointer hover:border-primary bg-surface p-4 text-center space-y-4" onclick="selectStylist('Sophia Loren', 'Creative Director', this)">
+                        <div class="w-20 h-20 rounded-full overflow-hidden mx-auto">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP4ABIvVEeSbod93EApsFZEYqe_8zKC_PyEgjg_okRY6X8tQOakL9FHSaPCQJ33v_w5WiboYnPwVXybrfKqEoF1X_trwJH5R4Ex6MzAmoTT8Y2zVkZFimhHNnOh1WQ1H3x7sBk0RGFYYeYsnQ64BiTS-_oPQwbh-UlnZwU_XJpoIyvMgjKeOUMjaXJ2ysfYrhwfMJCMeR7pzsLszrGPymMGG27x3XsetX2Vtqn19MTPFMFkmH9klrUdpLpxCjVQRnWYdwemheayk53" class="w-full h-full object-cover"/>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm">Sophia Loren</h4>
+                            <p class="text-[10px] text-primary tracking-widest uppercase mt-1">Creative Director</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between pt-4">
+                    <button class="border border-primary text-primary px-8 py-3 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-primary/5 transition-all" onclick="goToStep(1)">Back</button>
+                    <button class="bg-primary text-on-primary px-8 py-3 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-primary-container hover:text-on-primary-fixed transition-all disabled:opacity-50" id="next-2" disabled onclick="goToStep(3)">Next Step</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Date & Details Selection -->
+            <div class="step-transition hidden opacity-0 space-y-6" id="step-3">
+                <div>
+                    <h2 class="font-display text-3xl text-on-surface mb-2">Schedule & details</h2>
+                    <p class="text-sm text-secondary">Pick a day, select a time slot, and tell us your contact information.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs uppercase font-semibold tracking-wider text-secondary">Preferred Date</label>
+                        <input class="w-full bg-white border border-outline-variant/50 rounded-xl p-4 text-sm focus:ring-primary focus:border-primary" type="date" id="book-date" onchange="updateSummary()"/>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs uppercase font-semibold tracking-wider text-secondary">Preferred Time</label>
+                        <select class="w-full bg-white border border-outline-variant/50 rounded-xl p-4 text-sm focus:ring-primary focus:border-primary" id="book-time" onchange="updateSummary()">
+                            <option value="">Choose a slot...</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="11:30 AM">11:30 AM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="04:30 PM">04:30 PM</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs uppercase font-semibold tracking-wider text-secondary">Full Name</label>
+                        <input class="w-full bg-white border border-outline-variant/50 rounded-xl p-4 text-sm focus:ring-primary focus:border-primary" type="text" id="book-name" placeholder="Elena Richardson" oninput="updateSummary()"/>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs uppercase font-semibold tracking-wider text-secondary">Email Address</label>
+                        <input class="w-full bg-white border border-outline-variant/50 rounded-xl p-4 text-sm focus:ring-primary focus:border-primary" type="email" id="book-email" placeholder="elena@sanctuary.com" oninput="updateSummary()"/>
+                    </div>
+                </div>
+                <div class="flex justify-between pt-6 border-t border-outline-variant/30">
+                    <button class="border border-primary text-primary px-8 py-3 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-primary/5 transition-all" onclick="goToStep(2)">Back</button>
+                    <button class="bg-primary text-on-primary px-10 py-4 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-primary-container hover:text-on-primary-fixed transition-all disabled:opacity-50" id="submit-btn" disabled onclick="submitBooking()">Confirm Booking</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right panel: Live Booking Summary Ticket -->
+        <div class="lg:col-span-4 bg-surface-container p-8 rounded-3xl border border-outline-variant/30 sticky top-32 space-y-6">
+            <h3 class="font-display text-xl text-primary border-b border-outline-variant/50 pb-4">Booking Summary</h3>
+            <div class="space-y-4 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-secondary">Selected Service:</span>
+                    <span class="font-semibold text-on-surface text-right" id="summary-service">—</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-secondary">Artisan Specialist:</span>
+                    <span class="font-semibold text-on-surface text-right" id="summary-stylist">—</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-secondary">Date & Time:</span>
+                    <span class="font-semibold text-on-surface text-right" id="summary-datetime">—</span>
+                </div>
+                <div class="flex justify-between border-t border-outline-variant/50 pt-4">
+                    <span class="text-primary font-bold">Total Cost:</span>
+                    <span class="font-display text-xl font-bold text-primary" id="summary-price">$0</span>
+                </div>
+            </div>
+            
+            <div class="bg-white/60 p-4 rounded-xl border border-outline-variant/20 flex gap-3 text-xs text-secondary leading-relaxed">
+                <span class="material-symbols-outlined text-primary text-lg">info</span>
+                <p>Free cancellations up to 24 hours prior to appointment. Valet parking is complimentary for guests.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary text-white py-16">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12 mb-12">
+        <div class="md:col-span-2 space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary-container text-3xl">spa</span>
+                <span class="font-display text-2xl tracking-wide text-primary-container">Lumière Salon</span>
+            </div>
+            <p class="text-white/60 text-sm max-w-sm">
+                Quiet luxury, pristine craftsmanship. Join our list of patrons who value beautiful hair, radiant skin, and state-of-the-art wellness methods.
+            </p>
+        </div>
+        <div>
+            <h4 class="font-semibold text-xs tracking-widest uppercase text-primary-container mb-4">Navigations</h4>
+            <ul class="space-y-2 text-sm text-white/60">
+                <li><a class="hover:text-white transition-colors" href="index.html">Home</a></li>
+                <li><a class="hover:text-white transition-colors" href="index.html#services">Services</a></li>
+                <li><a class="hover:text-white transition-colors" href="team.html">Our Team</a></li>
+                <li><a class="hover:text-white transition-colors" href="booking.html">Book Now</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-semibold text-xs tracking-widest uppercase text-primary-container mb-4">Legal</h4>
+            <ul class="space-y-2 text-sm text-white/60">
+                <li><a class="hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+                <li><a class="hover:text-white transition-colors" href="#">Terms of Use</a></li>
+                <li><a class="hover:text-white transition-colors" href="#">Accessibility</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/40 gap-4">
+        <p>© 2026 Lumière Salon Artistry. All Rights Reserved.</p>
+        <p>Aura & Heir Design Collection.</p>
+    </div>
+</footer>
+
+<script>
+    let bookingData = {
+        service: '',
+        price: 0,
+        duration: '',
+        stylist: '',
+        date: '',
+        time: '',
+        name: '',
+        email: ''
+    };
+
+    function selectService(name, price, duration, element) {
+        // Deselect other cards
+        document.querySelectorAll('#step-1 > div > div').forEach(card => {
+            card.classList.remove('border-primary', 'bg-primary/5');
+            card.classList.add('border-outline-variant/50', 'bg-surface');
+        });
+        // Select this card
+        element.classList.remove('border-outline-variant/50', 'bg-surface');
+        element.classList.add('border-primary', 'bg-primary/5');
+        
+        bookingData.service = name;
+        bookingData.price = price;
+        bookingData.duration = duration;
+        
+        document.getElementById('next-1').removeAttribute('disabled');
+        updateSummary();
+    }
+
+    function selectStylist(name, title, element) {
+        // Deselect other stylist cards
+        document.querySelectorAll('#step-2 > div > div').forEach(card => {
+            card.classList.remove('border-primary', 'bg-primary/5');
+            card.classList.add('border-outline-variant/50', 'bg-surface');
+        });
+        // Select this card
+        element.classList.remove('border-outline-variant/50', 'bg-surface');
+        element.classList.add('border-primary', 'bg-primary/5');
+        
+        bookingData.stylist = name;
+        
+        document.getElementById('next-2').removeAttribute('disabled');
+        updateSummary();
+    }
+
+    function updateSummary() {
+        // Set dates
+        const dateInput = document.getElementById('book-date').value;
+        const timeInput = document.getElementById('book-time').value;
+        bookingData.date = dateInput;
+        bookingData.time = timeInput;
+        bookingData.name = document.getElementById('book-name').value;
+        bookingData.email = document.getElementById('book-email').value;
+
+        // Update UI
+        document.getElementById('summary-service').innerText = bookingData.service ? `${bookingData.service} (${bookingData.duration})` : '—';
+        document.getElementById('summary-stylist').innerText = bookingData.stylist || '—';
+        
+        if (bookingData.date && bookingData.time) {
+            document.getElementById('summary-datetime').innerText = `${bookingData.date} @ ${bookingData.time}`;
+        } else {
+            document.getElementById('summary-datetime').innerText = '—';
+        }
+        
+        document.getElementById('summary-price').innerText = `$${bookingData.price}`;
+
+        // Validate step 3 form completion
+        const submitBtn = document.getElementById('submit-btn');
+        if (bookingData.date && bookingData.time && bookingData.name.trim() && bookingData.email.trim()) {
+            submitBtn.removeAttribute('disabled');
+        } else {
+            submitBtn.setAttribute('disabled', 'true');
+        }
+    }
+
+    function goToStep(step) {
+        // Hide all steps
+        document.getElementById('step-1').classList.add('hidden', 'opacity-0');
+        document.getElementById('step-2').classList.add('hidden', 'opacity-0');
+        document.getElementById('step-3').classList.add('hidden', 'opacity-0');
+        
+        // Show selected step
+        const targetStep = document.getElementById(`step-${step}`);
+        targetStep.classList.remove('hidden');
+        setTimeout(() => targetStep.classList.remove('opacity-0'), 50);
+
+        // Update step indicators
+        for (let i = 1; i <= 3; i++) {
+            const ind = document.getElementById(`indicator-${i}`);
+            if (i < step) {
+                ind.classList.remove('bg-surface-container-high', 'text-secondary', 'bg-primary', 'text-on-primary');
+                ind.classList.add('bg-primary', 'text-on-primary');
+            } else if (i === step) {
+                ind.classList.remove('bg-surface-container-high', 'text-secondary', 'bg-primary', 'text-on-primary');
+                ind.classList.add('bg-primary', 'text-on-primary');
+            } else {
+                ind.classList.remove('bg-primary', 'text-on-primary');
+                ind.classList.add('bg-surface-container-high', 'text-secondary');
+            }
+        }
+
+        // Update progress bar width
+        const bar = document.getElementById('progress-bar');
+        if (step === 1) bar.style.width = '0%';
+        if (step === 2) bar.style.width = '50%';
+        if (step === 3) bar.style.width = '100%';
+    }
+
+    function submitBooking() {
+        alert(`Thank you, ${bookingData.name}! Your appointment for a ${bookingData.service} with ${bookingData.stylist} has been reserved for ${bookingData.date} at ${bookingData.time}. A confirmation email has been sent to ${bookingData.email}.`);
+        window.location.href = 'index.html';
+    }
+
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    }
+</script>
+</body>
+</html>
